@@ -4,5 +4,620 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>টেলিগ্ৰাম বাজার — সম্পূর্ণ</title>
-... (content truncated for brevity in Python string) ...
+<style>
+  /* RESET */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#eef7ff;overflow-x:hidden;color:#222;line-height:1.5}
+
+  /* BACKGROUND & LAYOUT */
+  #appWrap{position:relative;z-index:2;padding:24px 18px;}
+  .card{max-width:720px;margin:24px auto;background:#fff;padding:32px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,0.06);border:1px solid #e0f0ff;}
+  .center{text-align:center}
+
+  /* TYPOGRAPHY */
+  h1{margin:0 0 8px 0;font-size:28px;font-weight:700;color:#0b63d6}
+  h2{margin:6px 0 16px 0;font-size:24px;font-weight:700;color:#0b63d6;text-align:center;}
+  p.lead{color:#666;margin-top:12px;font-size:16px;}
+  p{font-size:15px;color:#444;}
+  
+  /* BADGE & COUNTER */
+  .badge{width:120px;height:120px;border-radius:50%;background:#e0f0ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:32px;color:#0b63d6;box-shadow:0 6px 18px rgba(0,0,0,0.08);}
+  .userCounterBox{display:inline-block;padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,#5c8ff7,#0b63d6);color:#fff;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,0.1);margin-top:16px;font-size:16px;}
+
+  /* UI BUTTONS */
+  .btn{width:100%;padding:16px;border-radius:16px;color:#fff;border:none;font-weight:700;cursor:pointer;margin:16px 0;font-size:16px;transition:transform 0.2s ease, box-shadow 0.2s ease;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,0.1);}
+  .btn.blue{background:linear-gradient(135deg,#00c6ff,#0b63d6);}
+  .btn.pink{background:linear-gradient(135deg,#ff7eb3,#ff597a);}
+  .btn.ghost{background:#f0f7ff;color:#0b63d6;border:1px solid #d4e8ff;}
+  .smallBtn{padding:10px 18px;border-radius:12px;font-size:14px;}
+  .langBtn{width:48%;}
+  
+  /* LIST ITEMS */
+  .listItem{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px;background:#f8fcff;padding:16px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.03);border:1px solid #f0f8ff;}
+  .avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  
+  /* INPUTS */
+  input[type="text"], input[type="tel"], input[type="number"]{width:100%;padding:12px;border-radius:12px;border:1px solid #d4e8ff;margin:8px 0;background:#f9fdff;font-size:15px;color:#333;transition:border-color 0.2s;}
+  input:focus{outline:none;border-color:#0b63d6;box-shadow:0 0 0 3px rgba(11, 99, 214, 0.1);}
+
+  /* FOOTER */
+  .footer{color:#777;font-size:13px;margin-top:24px;border-top:1px dashed #e2e8f0;padding-top:16px;text-align:center;}
+
+  /* SMALL RESPONSIVE TWEAKS */
+  @media (max-width:480px){
+    .card{padding:24px;border-radius:18px;margin:18px auto;}
+    .badge{width:100px;height:100px;font-size:26px;}
+    h1{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+  <div id="appWrap">
+    <div id="tgMarket" class="card center">
+      <h1 id="mainTitle">টেলিগ্ৰাম বাজার 🚀💬</h1>
+      <div class="badge">18+</div>
+      <p class="lead" id="leadText">💡 টেলিগ্ৰাম গ্ৰুপ সেল – প্রিমিয়াম গ্ৰুপ, প্রিমিয়াম ভিডিও, 4K Plus Regulations, লো প্রাইস এবং ফাস্ট সার্ভিস! তাই এখনি জয়েন হন 👇</p>
+
+      <div style="max-width:560px;margin:24px auto;">
+        <button id="btnOffers" class="btn pink">💰 গ্ৰুপ দেখুন</button>
+        <button id="btnReviews" class="btn blue">🔗 রিভিউ দেখুন</button>
+        <button id="btnHistory" class="btn ghost">📋 ক্রয়ের ইতিহাস</button>
+      </div>
+
+      <div class="userCounterBox">
+        <span id="userCountLabel">👥 ব্যবহারকারী:</span> <span id="userCount">10,000</span>+
+      </div>
+      
+      <div style="max-width:560px;margin:24px auto;display:flex;justify-content:space-between;gap:10px;">
+        <button id="btnLangBn" class="btn ghost smallBtn langBtn">বাংলা</button>
+        <button id="btnLangEn" class="btn ghost smallBtn langBtn">English</button>
+      </div>
+
+      <div style="max-width:560px;margin:0 auto;">
+        <div style="background:#f8fcff;border-radius:16px;padding:20px;margin-top:20px;box-shadow:0 4px 15px rgba(0,0,0,0.03);text-align:left;border:1px solid #f0f8ff;">
+          <h3 style="margin:0 0 10px 0;color:#0b63d6;" id="aboutTitle">আমাদের সম্পর্কে</h3>
+          <p style="margin:0;color:#555;font-size:14px;" id="aboutText">টেলিগ্ৰাম বাজার হলো একটি প্ল্যাটফর্ম যেখানে ব্যবহারকারীরা 🔞 টেলিগ্ৰাম গ্রুপ বিশ্বাসের সাথে কিনতে পারেন । আমার সততার সাথে সার্ভিস দিয়ে আসছি । আমাদের সাথে থাকুন ধন্যবাদ 🔥।</p>
+        </div>
+
+        <div style="background:#f8fcff;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 4px 15px rgba(0,0,0,0.03);text-align:left;border:1px solid #f0f8ff;">
+          <h3 style="margin:0 0 10px 0;color:#0b63d6;" id="supportTitle">সাপোর্ট</h3>
+          <p style="margin:0;color:#555;font-size:14px;" id="supportText">
+            💬 WhatsApp: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">এখানে ক্লিক করুন</a><br>
+            ✉️ Email: <a href="mailto:support@example.com" style="color:#0b63d6;text-decoration:none;">support@example.com</a><br>
+            📱 Telegram: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">এখানে ক্লিক করুন</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        © 2025 <span id="footerText">টেলিগ্ৰাম বাজার | সমস্ত অধিকার সংরক্ষিত।</span>
+      </div>
+    </div>
+
+    <div id="slide1" class="card" style="display:none;">
+      <h2 id="reviewsTitle">রিয়েলিস্টিক রিভিউ</h2>
+      <div id="slide1Content"></div>
+      <div style="text-align:center;margin-top:20px;"><button id="back1" class="smallBtn btn ghost">⬅️ <span class="backBtnText">Back</span></button></div>
+    </div>
+
+    <div id="slide2" class="card" style="display:none;">
+      <h2 id="offersTitle">১৮+ সেল ও অফার</h2>
+      <input type="text" id="searchInput" placeholder="গ্রুপ অনুসন্ধান করুন..." />
+      <div id="slide2Content" style="margin-top:16px"></div>
+      <div style="text-align:center;margin-top:20px;">
+        <button id="showMoreBtn" class="smallBtn btn blue" style="display:none;">আরও দেখান</button>
+        <button id="back2" class="smallBtn btn ghost">⬅️ <span class="backBtnText">Back</span></button>
+      </div>
+    </div>
+
+    <div id="slide3" class="card" style="display:none;">
+      <h2 id="historyTitle">ক্রয়ের ইতিহাস</h2>
+      <div id="slide3Content"></div>
+      <p id="noHistoryText" style="text-align:center;display:none;">আপনার কোনো ক্রয়ের ইতিহাস নেই।</p>
+      <div style="text-align:center;margin-top:20px;"><button id="back5" class="smallBtn btn ghost">⬅️ <span class="backBtnText">Back</span></button></div>
+    </div>
+
+    <div id="paymentSlide" class="card" style="display:none;">
+      <h2 id="paymentTitle">💳 পেমেন্ট ইন্টারফেস</h2>
+      <div style="font-size:14px;color:#333;margin-top:6px;line-height:1.6;padding:16px;background:#f8fcff;border-radius:12px;border:1px solid #f0f8ff;">
+        +8801769xxxxxx<br><span id="paymentInstruction">Bkash / Nagad — app বা ডায়াল করে উপরের দেওয়া নাম্বারে সেন্ড মানি করে পেমেন্ট এর Transaction ID কপি করে নিচের ফর্ম পূরণ করে সাবমিট করো।</span>
+      </div>
+
+      <p style="margin-top:20px;"><span id="groupLabel">গ্রুপ:</span> <b id="payGroupName" style="color:#0b63d6">—</b></p>
+      <p><span id="priceLabel">প্রাইস:</span> <b id="payGroupPrice" style="color:#0b63d6">—</b> <span id="currency">টাকা</span></p>
+
+      <form id="paymentForm">
+        <p id="tgNote" style="margin-top:20px; color: #0b63d6; font-size: 14px; text-align: left; font-weight: 600;">যে টেলিগ্ৰাম আইডিতে এড হবা সেই আইডির ইউজার নাম দাও</p>
+        <input type="text" id="pay_name" placeholder="আপনার নাম" required />
+        <input type="text" id="pay_tg_username" placeholder="টেলিগ্রাম ইউজারনেম (@username)" required />
+        <input type="number" id="pay_amount" placeholder="টাকার পরিমাণ" required />
+        <input type="text" id="pay_trx" placeholder="ট্রানজেকশন আইডি" required />
+        <div style="text-align:center;margin-top:10px">
+          <button type="submit" class="btn blue" id="submitPaymentBtn">✅ Submit Payment</button>
+        </div>
+      </form>
+
+      <div style="text-align:center;margin-top:20px;"><button id="back3" class="smallBtn btn ghost">⬅️ <span class="backBtnText">Back</span></button></div>
+    </div>
+
+    <div id="successSlide" class="card" style="display:none;text-align:center;">
+      <h2 id="successTitle">🎉 আবেদন সম্পন্ন!</h2>
+      <p id="successText" style="font-size:16px;color:#0b63d6;margin-top:10px;">তোমার আবেদন গ্রহণ করা হয়েছে — যাচাইয়ের পর লিংক প্রেরণ করা হবে।</p>
+      <div style="margin-top:20px;"><button id="back4" class="smallBtn btn ghost">🏠 <span class="backToHomeBtnText">Back to Home</span></button></div>
+    </div>
+
+  </div>
+
+<script>
+/* ==========================
+   CONFIG: এখানে তোমার সেটিংস বসাও
+   ==========================
+   - PROXY_URL (প্রস্তাবিত): যদি তুমি Google Apps Script দিয়েই পাঠাতে চাও — সেই ওয়েব অ্যাপের URL বসাও।
+   - BOT_TOKEN + CHAT_ID: সরাসরি টেলিগ্রাম পাঠানোর জন্য (CORS সমস্যার ঝুঁকি আছে)।
+   - TELEGRAM_SUPPORT_LINK: যে গ্রুপে সাপোর্টের জন্য ইউজারকে পাঠাবে।
+*/
+const PROXY_URL = "";
+const BOT_TOKEN  = "8373393733:AAFG3CmRbUNlg3mbZkxuOvpN6ZxC4U4iU7U";
+const CHAT_ID    = "8317578721";
+const TELEGRAM_SUPPORT_LINK = "https://t.me/your_support_group"; // এখানে আপনার সাপোর্ট গ্রুপের লিংক দিন
+
+/* ==========================
+   ডাটা: রিভিউ ও অফার (চাহিলে তুমি পরিবর্তন করতে পারো)
+   ========================== */
+const reviews = [
+  {user:"Mr. Rumon", msg:"সেবা খুব ভালো! এখানে অনেক সুবিধা পেলাম।", avatar:"https://i.pravatar.cc/60?img=1"},
+  {user:"Md. Rakinul", msg:"গ্রুপগুলো বেশ আকর্ষণীয় এবং নিরাপদ।", avatar:"https://i.pravatar.cc/60?img=2"},
+  {user:"Masum", msg:"আমি নতুন সদস্য, কিন্তু সব কিছু সহজে বুঝতে পারলাম।", avatar:"https://i.pravatar.cc/60?img=3"},
+  {user:"Rakib lislam", msg:"অফারগুলো সত্যিই দারুন।", avatar:"https://i.pravatar.cc/60?img=4"},
+  {user:"Monika", msg:"মোবাইল থেকে সব কাজ খুব সহজ।", avatar:"https://i.pravatar.cc/60?img=5"}
+];
+
+const slide2Data = [
+  {name:"Pee In Public🔥", note:"সকল প্রিমিয়াম কন্টেন্ট এবং সকল সুবিধা 🔥!", price:299, demoLink:"https://t.me/allinonedemo69/4?single"},
+  {name:"Kerala Premium 🔥", note:"সকল Kerala প্রিমিয়াম ভিডিও এবং আইডি নষ্ট হলে অন্য আইডিতে এড ", price:29, demoLink:"https://t.me/allinonedemo69/11?single"},
+  {name:"দেশি ভিডিও 🥵", note:"সকল ভাইরাল দেশি প্রিমিয়াম ভিডিও 4k+ সাথে ডাউনলোড সুবিধা 🔥", price:29, demoLink:"https://t.me/example_demo_link"},
+  {name:"Mix Video গ্ৰুপ 🔥", note:"40 হাজার প্লাস ভিডিও ও ফটো 🔥", price:49, demoLink:"https://t.me/allinonedemo69/19"},
+  {name:"Hidden Cam🔥", note:"সবগুলো প্রিমিয়াম ভিডিও এবং HD আকারে দেখতে পাবেন", price:299, demoLink:"https://t.me/example_demo_link"},
+  {name:" Actress Hot Photos 📸 ", note:"একসাথে তিনটা গ্ৰুপ এবং 50 হাজার প্লাস ফটো", price:49, demoLink:"https://t.me/allinonedemo69/20?single"},
+  {name:"আন্টি লাভার গ্ৰুপ🥵", note:"সেরা দামে সকল প্রিমিয়াম কন্টেন্ট 🔥", price:100, demoLink:"https://t.me/example_demo_link"},
+  {name:"Mallu Laak 🔞", note:"শুধুমাত্র বিশেষ সদস্যদের জন্য এবং Mallu সকল ভাইরাল ভিডিও ও নিয়মিত ভিডিও আপলোড 🥵", price:250, demoLink:"https://t.me/example_demo_link"},
+  {name:"আল্টিমেট ডিল", note:"সারা বছরের সেরা অফার", price:900, demoLink:"https://t.me/example_demo_link"},
+  {name:"নতুন বছরের প্যাক", note:"নববর্ষের বিশেষ প্যাকেজ", price:180, demoLink:"https://t.me/example_demo_link"},
+  {name:"ব্ল্যাক ফ্রাইডে অফার", note:"সীমিত সময়ের জন্য", price:70, demoLink:"https://t.me/example_demo_link"},
+  {name:"ডেইলি ডিল", note:"প্রতিদিনের জন্য নতুন কিছু", price:40, demoLink:"https://t.me/example_demo_link"},
+  {name:"কাস্টম প্যাকেজ", note:"আপনার পছন্দ মতো কাস্টম", price:350, demoLink:"https://t.me/example_demo_link"},
+  {name:"সপ্তাহিক সাবস্ক্রিপশন", note:"সপ্তাহে নতুন কন্টেন্ট", price:60, demoLink:"https://t.me/example_demo_link"},
+  {name:"কম্বো প্যাক", note:"একাধিক গ্রুপের সমন্বয়", price:450, demoLink:"https://t.me/example_demo_link"},
+  {name:"বিশেষ ডিল", note:"একবার কিনুন, আজীবন ব্যবহার করুন", price:600, demoLink:"https://t.me/example_demo_link"},
+  {name:"লাইফটাইম এক্সেস", note:"একবার পেমেন্টে আজীবন এক্সেস", price:1000, demoLink:"https://t.me/example_demo_link"},
+  {name:"ফ্যামিলি প্যাক", note:"পরিবারের জন্য বিশেষ প্যাকেজ", price:750, demoLink:"https://t.me/example_demo_link"},
+  {name:"শিক্ষামূলক গ্রুপ", note:"নতুন কিছু শিখতে চান?", price:20, demoLink:"https://t.me/example_demo_link"},
+  {name:"বিনোদনের হাব", note:"শুধুমাত্র বিনোদনের জন্য", price:50, demoLink:"https://t.me/example_demo_link"}
+];
+
+let purchasedHistory = [];
+
+/* ================
+   Language Data
+   ================ */
+const langData = {
+  bn: {
+    mainTitle: 'টেলিগ্ৰাম বাজার 🚀💬',
+    leadText: 'টেলিগ্ৰাম গ্ৰুপ সেল – প্রিমিয়াম গ্ৰুপ, প্রিমিয়াম ভিডিও, 4K Plus Regulations, লো প্রাইস এবং ফাস্ট সার্ভিস! তাই এখনি জয়েন হন 👇',
+    btnOffers: '💰 গ্ৰুপ দেখুন',
+    btnReviews: '🔗 রিভিউ দেখুন',
+    btnHistory: '📋 ক্রয়ের ইতিহাস',
+    userCountLabel: '👥 ব্যবহারকারী:',
+    aboutTitle: 'আমাদের সম্পর্কে',
+    aboutText: 'টেলিগ্ৰাম বাজার হলো একটি প্ল্যাটফর্ম যেখানে ব্যবহারকারীরা 🔞 টেলিগ্ৰাম গ্রুপ বিশ্বাসের সাথে কিনতে পারেন । আমার সততার সাথে সার্ভিস দিয়ে আসছি । আমাদের সাথে থাকুন ধন্যবাদ 🔥।',
+    supportTitle: 'সাপোর্ট',
+    supportText: '💬 WhatsApp: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">এখানে ক্লিক করুন</a><br>✉️ Email: <a href="mailto:support@example.com" style="color:#0b63d6;text-decoration:none;">support@example.com</a><br>📱 Telegram: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">এখানে ক্লিক করুন</a>',
+    footerText: 'টেলিগ্ৰাম বাজার | সমস্ত অধিকার সংরক্ষিত।',
+    reviewsTitle: 'রিয়েলিস্টিক রিভিউ',
+    offersTitle: '18+ গ্ৰুপ সমূহ 🔞',
+    searchInput: 'গ্রুপ অনুসন্ধান করুন...',
+    showMoreBtn: 'আরও দেখান',
+    historyTitle: 'ক্রয়ের ইতিহাস',
+    noHistoryText: 'আপনার কোনো ক্রয়ের ইতিহাস নেই।',
+    paymentTitle: '💳 পেমেন্ট করুন 🔐',
+    paymentInstruction: 'Bkash / Nagad — নাম্বারে সেন্ড মানি করে নিচের ফর্ম পূরণ করে সাবমিট করো।',
+    tgNote: 'যে টেলিগ্ৰাম আইডিতে এড হবা সেই আইডির ইউজার নাম দাও',
+    groupLabel: 'গ্রুপ:',
+    priceLabel: 'প্রাইস:',
+    currency: 'টাকা',
+    payNamePlaceholder: 'আপনার নাম',
+    payTgUsernamePlaceholder: 'টেলিগ্রাম ইউজারনেম (@username)',
+    payAmountPlaceholder: 'টাকার পরিমাণ',
+    payTrxPlaceholder: 'ট্রানজেকশন আইডি',
+    submitPaymentBtn: '✅ Submit Payment',
+    processingBtn: 'প্রসেসিং...',
+    successTitle: '🎉 আবেদন সম্পন্ন!',
+    successText: 'তোমার আবেদন গ্রহণ করা হয়েছে — যাচাইয়ের পর লিংক প্রেরণ করা হবে। ধন্যবাদ 😊',
+    backBtnText: 'Back',
+    backToHomeBtnText: 'Back to Home',
+    notAddedBtnText: 'এখনো এড পাইনি'
+  },
+  en: {
+    mainTitle: 'Telegram Market 🚀💬',
+    leadText: 'Here you can easily find Telegram groups and sales.',
+    btnOffers: '💰 18+ Sales & Offers',
+    btnReviews: '🔗 View Reviews',
+    btnHistory: '📋 Purchase History',
+    userCountLabel: '👥 Users:',
+    aboutTitle: 'About Us',
+    aboutText: 'Telegram Market is a platform where users can view various Telegram groups, sales, and offers.',
+    supportTitle: 'Support',
+    supportText: '💬 WhatsApp: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">Click here</a><br>✉️ Email: <a href="mailto:support@example.com" style="color:#0b63d6;text-decoration:none;">support@example.com</a><br>📱 Telegram: <a href="#" target="_blank" style="color:#0b63d6;text-decoration:none;">Click here</a>',
+    footerText: 'Telegram Market | All rights reserved.',
+    reviewsTitle: 'Realistic Reviews',
+    offersTitle: '18+ Sales & Offers',
+    searchInput: 'Search for group...',
+    showMoreBtn: 'Show More',
+    historyTitle: 'Purchase History',
+    noHistoryText: 'You have no purchase history.',
+    paymentTitle: '💳 Payment Interface',
+    paymentInstruction: 'Bkash / Nagad — Send money to this number and fill out the form below to submit.',
+    tgNote: 'Provide the Telegram username of the account to be added',
+    groupLabel: 'Group:',
+    priceLabel: 'Price:',
+    currency: 'BDT',
+    payNamePlaceholder: 'Your Name',
+    payTgUsernamePlaceholder: 'Telegram Username (@username)',
+    payAmountPlaceholder: 'Amount',
+    payTrxPlaceholder: 'Transaction ID',
+    submitPaymentBtn: '✅ Submit Payment',
+    processingBtn: 'Processing...',
+    successTitle: '🎉 Application Complete!',
+    successText: 'Your application has been received — the link will be sent after verification. Thank you 😊',
+    backBtnText: 'Back',
+    backToHomeBtnText: 'Back to Home',
+    notAddedBtnText: 'Not Added Yet'
+  }
+};
+let currentLang = 'bn';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const data = langData[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('mainTitle').innerText = data.mainTitle;
+  document.getElementById('leadText').innerText = data.leadText;
+  document.getElementById('btnOffers').innerText = data.btnOffers;
+  document.getElementById('btnReviews').innerText = data.btnReviews;
+  document.getElementById('btnHistory').innerText = data.btnHistory;
+  document.getElementById('userCountLabel').innerText = data.userCountLabel;
+  document.getElementById('aboutTitle').innerText = data.aboutTitle;
+  document.getElementById('aboutText').innerText = data.aboutText;
+  document.getElementById('supportTitle').innerText = data.supportTitle;
+  document.getElementById('supportText').innerHTML = data.supportText;
+  document.getElementById('footerText').innerText = data.footerText;
+  document.getElementById('reviewsTitle').innerText = data.reviewsTitle;
+  document.getElementById('offersTitle').innerText = data.offersTitle;
+  document.getElementById('searchInput').placeholder = data.searchInput;
+  document.getElementById('showMoreBtn').innerText = data.showMoreBtn;
+  document.getElementById('historyTitle').innerText = data.historyTitle;
+  document.getElementById('noHistoryText').innerText = data.noHistoryText;
+  document.getElementById('paymentTitle').innerText = data.paymentTitle;
+  document.getElementById('paymentInstruction').innerText = data.paymentInstruction;
+  document.getElementById('tgNote').innerText = data.tgNote;
+  document.getElementById('groupLabel').innerText = data.groupLabel;
+  document.getElementById('priceLabel').innerText = data.priceLabel;
+  document.getElementById('currency').innerText = data.currency;
+  document.getElementById('pay_name').placeholder = data.payNamePlaceholder;
+  document.getElementById('pay_tg_username').placeholder = data.payTgUsernamePlaceholder;
+  document.getElementById('pay_amount').placeholder = data.payAmountPlaceholder;
+  document.getElementById('pay_trx').placeholder = data.payTrxPlaceholder;
+  document.getElementById('submitPaymentBtn').innerText = data.submitPaymentBtn;
+  document.getElementById('successTitle').innerText = data.successTitle;
+  document.getElementById('successText').innerText = data.successText;
+  document.querySelectorAll('.backBtnText').forEach(el => el.innerText = data.backBtnText);
+  document.querySelectorAll('.backToHomeBtnText').forEach(el => el.innerText = data.backToHomeBtnText);
+}
+
+/* ================
+   Navigation / Views
+   ================ */
+const VIEWS = ['tgMarket','slide1','slide2','slide3','paymentSlide','successSlide'];
+let historyStack = [];
+let currentView = 'tgMarket';
+
+function showView(viewId, pushHistory=true){
+  if (!VIEWS.includes(viewId)) return;
+  if (pushHistory && currentView) historyStack.push(currentView);
+  VIEWS.forEach(v => {
+    const el = document.getElementById(v);
+    if (el) el.style.display = (v === viewId ? 'block' : 'none');
+  });
+  currentView = viewId;
+  try { history.replaceState(null, '', '#'+viewId); } catch(e){}
+}
+
+function goBack(){
+  const prev = historyStack.pop();
+  if (prev) showView(prev, false);
+  else showView('tgMarket', false);
+}
+
+/* ================
+   Render Reviews
+   ================ */
+function renderReviews(){
+  const container = document.getElementById('slide1Content');
+  container.innerHTML = '';
+  reviews.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'listItem';
+    const img = document.createElement('img'); img.src = r.avatar; img.className='avatar';
+    const txt = document.createElement('div');
+    txt.innerHTML = `<b style="color:#222;">${escapeHtml(r.user)}</b><div style="font-size:14px;color:#555;margin-top:6px;">${escapeHtml(r.msg)}</div>`;
+    div.appendChild(img); div.appendChild(txt);
+    container.appendChild(div);
+  });
+}
+
+/* ================
+   Render Offers / Search
+   ================ */
+const itemsPerPage = 10;
+let currentPage = 0;
+
+function renderOffers(list){
+  const container = document.getElementById('slide2Content');
+  const showMoreBtn = document.getElementById('showMoreBtn');
+  container.innerHTML = '';
+  currentPage = 0;
+  
+  function renderPage(pageNumber){
+    const start = pageNumber * itemsPerPage;
+    const end = start + itemsPerPage;
+    const pageItems = list.slice(start, end);
+    pageItems.forEach(item => {
+      const row = document.createElement('div');
+      row.style = "margin:16px 0;padding:16px;border:1px solid #e0f0ff;border-radius:16px;display:flex;justify-content:space-between;align-items:center;background:#f8fcff;";
+      const left = document.createElement('div');
+      left.innerHTML = `<div style="font-weight:700">${escapeHtml(item.name)} <span style="background:#0b63d6;color:#fff;padding:4px 8px;border-radius:8px;font-size:12px;margin-left:8px;">💲${item.price}</span></div>
+                        <div style="font-size:14px;color:#555;margin-top:8px;">${escapeHtml(item.note)}</div>`;
+      
+      const btnContainer = document.createElement('div');
+      btnContainer.style = "display:flex;gap:10px;";
+
+      const demoBtn = document.createElement('a');
+      demoBtn.className = 'smallBtn';
+      demoBtn.style = "padding:10px 14px;border-radius:10px;background:#f0f7ff;color:#0b63d6;text-decoration:none;font-weight:700;border:1px solid #d4e8ff;transition:transform 0.2s ease;";
+      demoBtn.textContent = '👁️ Demo';
+      demoBtn.href = item.demoLink;
+      demoBtn.target = '_blank';
+      
+      const buyBtn = document.createElement('button');
+      buyBtn.className = 'smallBtn';
+      buyBtn.style = "padding:10px 14px;border-radius:10px;background:#00c6ff;color:#fff;border:none;cursor:pointer;font-weight:700;transition:transform 0.2s ease;box-shadow:0 4px 8px rgba(0, 198, 255, 0.2);";
+      buyBtn.textContent = '💸 Buy Now';
+      buyBtn.addEventListener('click', () => buyItem(item));
+      
+      demoBtn.addEventListener('mouseenter', () => demoBtn.style.transform = 'translateY(-2px)');
+      demoBtn.addEventListener('mouseleave', () => demoBtn.style.transform = 'translateY(0)');
+      buyBtn.addEventListener('mouseenter', () => buyBtn.style.transform = 'translateY(-2px)');
+      buyBtn.addEventListener('mouseleave', () => buyBtn.style.transform = 'translateY(0)');
+
+      btnContainer.appendChild(demoBtn);
+      btnContainer.appendChild(buyBtn);
+
+      row.appendChild(left);
+      row.appendChild(btnContainer);
+      container.appendChild(row);
+    });
+    
+    if (end < list.length) {
+      showMoreBtn.style.display = 'block';
+    } else {
+      showMoreBtn.style.display = 'none';
+    }
+  }
+  
+  showMoreBtn.onclick = function(){
+    currentPage++;
+    renderPage(currentPage);
+  };
+  
+  renderPage(currentPage);
+}
+
+document.getElementById('searchInput').addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  const filtered = slide2Data.filter(it => it.name.toLowerCase().includes(q) || it.note.toLowerCase().includes(q));
+  renderOffers(filtered);
+});
+
+/* ================
+   Buy -> Payment
+   ================ */
+function buyItem(item){
+  document.getElementById('payGroupName').innerText = item.name;
+  document.getElementById('payGroupPrice').innerText = item.price;
+  document.getElementById('pay_name').value = '';
+  document.getElementById('pay_tg_username').value = '';
+  document.getElementById('pay_amount').value = item.price;
+  document.getElementById('pay_trx').value = '';
+  
+  // Add item to history
+  const purchaseTime = new Date().toLocaleString(currentLang === 'bn' ? 'bn-BD' : 'en-US', {
+    year: 'numeric', month: 'long', day: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: true
+  });
+  purchasedHistory.push({
+    name: item.name,
+    price: item.price,
+    time: purchaseTime
+  });
+
+  showView('paymentSlide', true);
+}
+
+/* ================
+   Render History
+   ================ */
+function renderHistory(){
+  const container = document.getElementById('slide3Content');
+  const noHistoryText = document.getElementById('noHistoryText');
+  container.innerHTML = '';
+
+  if (purchasedHistory.length === 0) {
+    noHistoryText.style.display = 'block';
+    return;
+  }
+  
+  noHistoryText.style.display = 'none';
+  purchasedHistory.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'listItem';
+    
+    const info = document.createElement('div');
+    info.style = 'flex-grow:1;';
+    info.innerHTML = `<b style="color:#222;">${escapeHtml(item.name)}</b>
+                      <div style="font-size:14px;color:#555;margin-top:4px;">${langData[currentLang].priceLabel} ${item.price} ${langData[currentLang].currency}</div>
+                      <div style="font-size:12px;color:#777;margin-top:2px;">${item.time}</div>`;
+    
+    const supportBtn = document.createElement('a');
+    supportBtn.className = 'smallBtn btn ghost';
+    supportBtn.style = 'padding:8px 12px; border:1px solid #d4e8ff; text-decoration:none; margin-top: auto; white-space:nowrap;';
+    supportBtn.href = TELEGRAM_SUPPORT_LINK;
+    supportBtn.target = '_blank';
+    supportBtn.textContent = langData[currentLang].notAddedBtnText;
+    
+    div.appendChild(info);
+    div.appendChild(supportBtn);
+    container.appendChild(div);
+  });
+}
+
+/* ================
+   Payment submit -> send to Telegram (via PROXY or DIRECT)
+   ================ */
+function escapeHtml(s){
+  if (!s && s !== 0) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function sendToTelegramServer(payload){
+  return new Promise((resolve, reject) => {
+    if (PROXY_URL){
+      fetch(PROXY_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(r => r.json ? r.json() : r.text()).then(data => resolve(data)).catch(err => reject(err));
+      return;
+    }
+    if (BOT_TOKEN && CHAT_ID){
+      const lines = [
+        "📦 নতুন পেমেন্ট আবেদন",
+        "👤 নাম: " + escapeHtml(payload.name),
+        "💬 ইউজারনেম: " + escapeHtml(payload.telegram_username),
+        "💰 পরিমাণ: " + escapeHtml(payload.amount),
+        "🔑 ট্রানজেকশন: " + escapeHtml(payload.trx),
+        "👥 গ্রুপ: " + escapeHtml(payload.groupName)
+      ];
+      const textHtml = "<pre>"+escapeHtml(lines.join("\n"))+"</pre>";
+      fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({chat_id: CHAT_ID, text: textHtml, parse_mode: 'HTML'})
+      }).then(r => r.json()).then(data => {
+        if (data && data.ok) resolve(data);
+        else reject(data);
+      }).catch(err => reject(err));
+      return;
+    }
+    reject(new Error('No PROXY_URL or BOT_TOKEN configured.'));
+  });
+}
+
+/* Payment form handling */
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('pay_name').value.trim();
+  const telegram_username = document.getElementById('pay_tg_username').value.trim();
+  const amount = document.getElementById('pay_amount').value.trim();
+  const trx = document.getElementById('pay_trx').value.trim();
+  const groupName = document.getElementById('payGroupName').innerText;
+
+  const payload = {name, telegram_username, amount, trx, groupName};
+
+  const submitBtn = this.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = langData[currentLang].processingBtn;
+
+  sendToTelegramServer(payload).then(res => {
+    document.getElementById('successText').innerText = langData[currentLang].successText;
+    showView('successSlide', true);
+  }).catch(err => {
+    console.error('Send error:', err);
+    alert('পেমেন্ট ডেটা টেলিগ্রামে পাঠাতে সমস্যা হয়েছে।\nError: ' + (err.message || JSON.stringify(err)));
+  }).finally(()=> {
+    submitBtn.disabled = false;
+    submitBtn.textContent = langData[currentLang].submitPaymentBtn;
+  });
+});
+
+/* ================
+   Buttons & Back handlers
+   ================ */
+document.getElementById('btnReviews').addEventListener('click', () => {
+  renderReviews();
+  showView('slide1', true);
+});
+document.getElementById('btnOffers').addEventListener('click', () => {
+  renderOffers(slide2Data);
+  showView('slide2', true);
+});
+document.getElementById('btnHistory').addEventListener('click', () => {
+  renderHistory();
+  showView('slide3', true);
+});
+
+document.getElementById('btnLangBn').addEventListener('click', () => setLanguage('bn'));
+document.getElementById('btnLangEn').addEventListener('click', () => setLanguage('en'));
+
+document.getElementById('back1').addEventListener('click', goBack);
+document.getElementById('back2').addEventListener('click', goBack);
+document.getElementById('back3').addEventListener('click', goBack);
+document.getElementById('back5').addEventListener('click', goBack);
+document.getElementById('back4').addEventListener('click', () => { historyStack = []; showView('tgMarket', false); });
+
+/* ================
+   User Counter (box) auto-increment
+   ================ */
+let userCount = 10000;
+const counterEl = document.getElementById('userCount');
+
+// Local storage থেকে ব্যবহারকারীর সংখ্যা নিন, যদি না থাকে তবে ডিফল্ট 10,000 ব্যবহার করুন
+const savedCount = localStorage.getItem('userCount');
+if (savedCount) {
+    userCount = parseInt(savedCount, 10);
+}
+
+// প্রাথমিক সংখ্যাটি দেখান
+counterEl.innerText = userCount.toLocaleString();
+
+// একটি ফাংশন যা প্রতিবার সংখ্যা আপডেট করে এবং Local Storage-এ সেভ করে
+function updateCounter() {
+    const increase = Math.floor(Math.random() * 7) + 2;
+    userCount += increase;
+    counterEl.innerText = userCount.toLocaleString();
+    localStorage.setItem('userCount', userCount); // নতুন সংখ্যাটি সেভ করুন
+}
+
+// প্রতি 4.5 সেকেন্ডে কাউন্টার আপডেট করুন
+setInterval(updateCounter, 4500);
+
+/* ================
+   Init: show home
+   ================ */
+setLanguage('bn'); // Initial language setting
+showView('tgMarket', false);
+</script>
+</body>
 </html>
